@@ -23,10 +23,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import ua.kpi.practical_work_1.pr2.Pz5NavigationScreen
-import ua.kpi.practical_work_1.pr2.Pz6FormScreen
-import ua.kpi.practical_work_1.pr2.Pz7MvvmScreen
-import ua.kpi.practical_work_1.pr2.Pz8RoomScreen
+import ua.kpi.practical_work_1.pr3.Pz10RestApiScreen
+import ua.kpi.practical_work_1.pr3.Pz11AuthTokenScreen
+import ua.kpi.practical_work_1.pr3.Pz12ErrorHandlingScreen
+import ua.kpi.practical_work_1.pr3.Pz9RepositoryScreen
 import ua.kpi.practical_work_1.ui.theme.PracticalWork1Theme
 
 class MainActivity : ComponentActivity() {
@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             PracticalWork1Theme {
-                var selectedPz by remember { mutableIntStateOf(5) }
+                var selectedPz by remember { mutableIntStateOf(9) }
 
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Column(
@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
                                 .padding(horizontal = 12.dp, vertical = 8.dp)
                         ) {
                             Text(
-                                text = "Thermal Practice • ПР №2 (Варіант 5)",
+                                text = "Thermal Practice • ПР №3 (Варіант 5)",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
@@ -63,7 +63,7 @@ class MainActivity : ComponentActivity() {
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
-                                listOf(5, 6, 7, 8).forEach { pz ->
+                                listOf(9, 10, 11, 12).forEach { pz ->
                                     Button(
                                         onClick = { selectedPz = pz },
                                         enabled = selectedPz != pz,
@@ -79,10 +79,10 @@ class MainActivity : ComponentActivity() {
                         HorizontalDivider()
 
                         when (selectedPz) {
-                            5 -> Pz5NavigationScreen()
-                            6 -> Pz6FormScreen()
-                            7 -> Pz7MvvmScreen()
-                            8 -> Pz8RoomScreen()
+                            9 -> Pz9RepositoryScreen()
+                            10 -> Pz10RestApiScreen()
+                            11 -> Pz11AuthTokenScreen()
+                            12 -> Pz12ErrorHandlingScreen()
                         }
                     }
                 }
